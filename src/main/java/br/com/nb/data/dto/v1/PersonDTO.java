@@ -1,14 +1,15 @@
 package br.com.nb.data.dto.v1;
 
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+
+@JsonPropertyOrder({"id", "firstName", "lastName", "address", "gender"})
 public class PersonDTO implements java.io.Serializable {
 
 
     private static final long serialVersionUID = 1L;
+
     private Long id;
-
     private String firstName;
-
-
     private String lastName;
     private String address;
     private String gender;
