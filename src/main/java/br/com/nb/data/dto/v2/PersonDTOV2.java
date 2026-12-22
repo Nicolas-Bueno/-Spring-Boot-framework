@@ -1,19 +1,19 @@
-package br.com.nb.data.dto;
+package br.com.nb.data.dto.v2;
 
-public class PersonDTO implements java.io.Serializable {
+import java.util.Date;
+
+public class PersonDTOV2 implements java.io.Serializable {
 
 
     private static final long serialVersionUID = 1L;
     private Long id;
-
     private String firstName;
-
-
     private String lastName;
+    private Date birthDate;
     private String address;
     private String gender;
 
-    public PersonDTO() {
+    public PersonDTOV2() {
     }
 
 
@@ -49,6 +49,13 @@ public class PersonDTO implements java.io.Serializable {
         this.address = address;
     }
 
+    public Date getBirthDate() {
+        return birthDate;
+    }
+
+    public void setBirthDate(Date birthDate) {
+        this.birthDate = birthDate;
+    }
 
     public String getGender() {
         return gender;
