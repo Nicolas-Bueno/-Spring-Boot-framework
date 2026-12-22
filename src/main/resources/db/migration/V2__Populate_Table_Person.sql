@@ -1,0 +1,16 @@
+INSERT INTO `person` (`id`, `address`, `first_name`, `gender`, `last_name`) VALUES
+(13, 'Contagem - MG - Brasil', 'Marcos', 'Male', 'Oliveira'),
+(14, 'Betim - MG - Brasil', 'Camila', 'Female', 'Martins'),
+(15, 'Belo Horizonte - MG - Brasil', 'Pedro', 'Male', 'Santos'),
+(16, 'Ibirite - MG - Brasil', 'Amanda', 'Female', 'Carvalho'),
+(17, 'Ribeirao das Neves - MG - Brasil', 'Felipe', 'Male', 'Lima'),
+(18, 'Contagem - MG - Brasil', 'Isabela', 'Female', 'Pereira'),
+(19, 'Nova Lima - MG - Brasil', 'Thiago', 'Male', 'Gomes'),
+(20, 'Sabara - MG - Brasil', 'Larissa', 'Female', 'Ribeiro'),
+(21, 'Belo Horizonte - MG - Brasil', 'Eduardo', 'Male', 'Fernandes'),
+(22, 'Betim - MG - Brasil', 'Gabriela', 'Female', 'Barbosa'),
+(23, 'Santa Luzia - MG - Brasil', 'Anderson', 'Male', 'Mendes'),
+(24, 'Contagem - MG - Brasil', 'Leticia', 'Female', 'Nogueira'),
+(25, 'Vespasiano - MG - Brasil', 'Bruno', 'Male', 'Moreira'),
+(26, 'Belo Horizonte - MG - Brasil', 'Patricia', 'Female', 'Araujo'),
+(27, 'Ibirite - MG - Brasil', 'Diego', 'Male', 'Teixeira');

@@ -5,11 +5,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.List;
 
+import br.com.nb.data.dto.v1.PersonDTO;
 import br.com.nb.unitetests.mapper.mocks.MockPerson;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import br.com.nb.model.PersonDTO;
+
 
 public class ObjectMapperTests {
     MockPerson inputObject;
