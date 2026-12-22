@@ -1,7 +1,6 @@
 package br.com.nb.model;
 
 import java.io.Serializable;
-import java.util.Objects;
 
 public class Person implements Serializable{
 

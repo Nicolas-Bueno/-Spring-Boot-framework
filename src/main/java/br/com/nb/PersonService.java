@@ -41,7 +41,6 @@ public class PersonService {
         
     }
 
-    
     private Person mockPerson(int i) {
         Person person = new Person();
         person.setId(counter.incrementAndGet());
@@ -50,6 +49,20 @@ public class PersonService {
         person.setAddress("Some address in Brasil " + i);
         person.setGender("Male");
         return person;
+    }
+
+    public Person create(Person person) {
+        logger.info("Creating one person!");
+        return person;
+    }
+
+    public Person update(Person person) {
+        logger.info("Updating one person!");
+        return person;
+    }
+
+    public void delete(String id) {
+        logger.info("Deleting one person!");
     }
 
 }
