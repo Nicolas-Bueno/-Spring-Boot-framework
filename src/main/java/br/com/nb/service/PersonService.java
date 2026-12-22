@@ -8,6 +8,10 @@ import org.springframework.stereotype.Service;
 
 import br.com.nb.exception.ResourceNotFoundException;
 import br.com.nb.model.Person;
+
+import static br.com.nb.mapper.ObjectMapper.parseListObjects;
+import static br.com.nb.mapper.ObjectMapper.parseObject;
+import br.com.nb.data.dto.PersonDTO;
 import br.com.nb.repository.PersonRepository;
 
 @Service
@@ -18,25 +22,35 @@ public class PersonService {
 
     private Logger logger = Logger.getLogger(PersonService.class.getName());
 
-    public Person findById(Long id) {
+    public PersonDTO findById(Long id) {
         logger.info("Finding person by ID!");
 
-        return personRepository.findById(id)
-        .orElseThrow(() -> new ResourceNotFoundException("No records found for this ID!"));
+        var entity = personRepository.findById(id)
+            .orElseThrow(() -> new ResourceNotFoundException("No records found for this ID!"));
+        return parseObject(entity, PersonDTO.class);
     }
 
-    public List<Person> findAll() {
-        logger.info("Finding all people!");
+    public List<PersonDTO> findAll() {
+    logger.info("Finding all people!");
 
-        return personRepository.findAll();
-    }
+    var persons = personRepository.findAll();
 
-    public Person create(Person person) {
+    logger.info("Quantidade encontrada no banco: " + persons.size());
+
+    var result = parseListObjects(persons, PersonDTO.class);
+
+    logger.info("Quantidade convertida pelo Dozer: " + result.size());
+
+    return result;
+}
+
+    public PersonDTO create(PersonDTO person) {
         logger.info("Creating one person!");
-        return personRepository.save(person);
+        var entity = parseObject(person, Person.class);
+        return parseObject(personRepository.save(entity), PersonDTO.class);
     }
 
-    public Person update(Person person) {
+    public PersonDTO update(PersonDTO person) {
         logger.info("Updating one person!");
 
         Person entity = personRepository.findById(person.getId())
@@ -47,7 +61,7 @@ public class PersonService {
         entity.setAddress(person.getAddress());
         entity.setGender(person.getGender());
 
-        return personRepository.save(entity);
+        return parseObject(personRepository.save(entity), PersonDTO.class);
     }
 
     public void delete(String id) {

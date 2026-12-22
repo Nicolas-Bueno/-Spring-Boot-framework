@@ -4,12 +4,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 import br.com.nb.data.dto.PersonDTO;
-import br.com.nb.model.Person;
+import br.com.nb.model.PersonDTO;
 
 public class MockPerson {
 
 
-    public Person mockEntity() {
+    public PersonDTO mockEntity() {
         return mockEntity(0);
     }
     
@@ -17,8 +17,8 @@ public class MockPerson {
         return mockDTO(0);
     }
     
-    public List<Person> mockEntityList() {
-        List<Person> persons = new ArrayList<Person>();
+    public List<PersonDTO> mockEntityList() {
+        List<PersonDTO> persons = new ArrayList<PersonDTO>();
         for (int i = 0; i < 14; i++) {
             persons.add(mockEntity(i));
         }
@@ -33,8 +33,8 @@ public class MockPerson {
         return persons;
     }
     
-    public Person mockEntity(Integer number) {
-        Person person = new Person();
+    public PersonDTO mockEntity(Integer number) {
+        PersonDTO person = new PersonDTO();
         person.setAddress("Address Test" + number);
         person.setFirstName("First Name Test" + number);
         person.setGender(((number % 2)==0) ? "Male" : "Female");
