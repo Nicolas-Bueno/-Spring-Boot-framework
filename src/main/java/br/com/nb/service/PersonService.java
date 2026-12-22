@@ -1,7 +1,6 @@
 package br.com.nb.service;
 
 import java.util.List;
-import java.util.concurrent.atomic.AtomicLong;
 import java.util.logging.Logger;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,7 +17,7 @@ public class PersonService {
     PersonRepository personRepository;
 
     private Logger logger = Logger.getLogger(PersonService.class.getName());
-    
+
     public Person findById(Long id) {
         logger.info("Finding person by ID!");
 
