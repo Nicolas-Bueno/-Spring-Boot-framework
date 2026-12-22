@@ -1,4 +1,4 @@
-package br.com.nb;
+package br.com.nb.service;
 
 import java.util.ArrayList;
 import java.util.List;
