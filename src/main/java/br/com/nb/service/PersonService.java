@@ -6,12 +6,14 @@ import java.util.logging.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import br.com.nb.controllers.PersonController;
 import br.com.nb.data.dto.v1.PersonDTO;
 import br.com.nb.data.dto.v2.PersonDTOV2;
 import br.com.nb.exception.ResourceNotFoundException;
 import br.com.nb.mapper.custom.PersonMapper;
 import br.com.nb.model.Person;
-
+import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
+import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 import static br.com.nb.mapper.ObjectMapper.parseListObjects;
 import static br.com.nb.mapper.ObjectMapper.parseObject;
 
@@ -33,7 +35,9 @@ public class PersonService {
 
         var entity = personRepository.findById(id)
             .orElseThrow(() -> new ResourceNotFoundException("No records found for this ID!"));
-        return parseObject(entity, PersonDTO.class);
+        var dto = parseObject(entity, PersonDTO.class);
+        addLinks(id, dto);
+        return dto;
     }
 
     public List<PersonDTO> findAll() {
@@ -56,12 +60,6 @@ public class PersonService {
         return parseObject(personRepository.save(entity), PersonDTO.class);
     }
 
-    public PersonDTOV2 createV2(PersonDTOV2 person) {
-        logger.info("Creating one person V2!");
-        var entity = personMapper.convertDTOtoEntity(person);
-        return personMapper.convertEntityToDto(personRepository.save(entity));
-    }
-
     public PersonDTO update(PersonDTO person) {
         logger.info("Updating one person!");
 
@@ -76,13 +74,21 @@ public class PersonService {
         return parseObject(personRepository.save(entity), PersonDTO.class);
     }
 
-    public void delete(String id) {
+    public void delete(Long id) {
         logger.info("Deleting one person!");
 
-        Person entity = personRepository.findById(Long.parseLong(id))
+        Person entity = personRepository.findById(id)
             .orElseThrow(() -> new ResourceNotFoundException("No records found for this ID!"));
-
         personRepository.delete(entity);
+    }
+
+
+    private void addLinks(Long id, PersonDTO dto) {
+        dto.add(linkTo(methodOn(PersonController.class).findById(id)).withSelfRel().withType("GET"));
+        dto.add(linkTo(methodOn(PersonController.class).findAll()).withRel("findAll").withType("GET"));
+        dto.add(linkTo(methodOn(PersonController.class).create(dto)).withRel("create").withType("POST"));
+        dto.add(linkTo(methodOn(PersonController.class).update(dto)).withRel("update").withType("PUT"));
+        dto.add(linkTo(methodOn(PersonController.class).delete(id)).withRel("delete").withType("DELETE"));
     }
 
 }

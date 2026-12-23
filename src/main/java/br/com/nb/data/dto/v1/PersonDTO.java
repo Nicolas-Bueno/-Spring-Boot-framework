@@ -1,9 +1,11 @@
 package br.com.nb.data.dto.v1;
 
+import org.springframework.hateoas.RepresentationModel;
+
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 @JsonPropertyOrder({"id", "firstName", "lastName", "address", "gender"})
-public class PersonDTO implements java.io.Serializable {
+public class PersonDTO extends RepresentationModel<PersonDTO>  implements java.io.Serializable {
 
 
     private static final long serialVersionUID = 1L;
