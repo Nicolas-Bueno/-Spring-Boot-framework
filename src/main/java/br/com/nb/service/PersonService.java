@@ -8,7 +8,6 @@ import org.springframework.stereotype.Service;
 
 import br.com.nb.controllers.PersonController;
 import br.com.nb.data.dto.v1.PersonDTO;
-import br.com.nb.data.dto.v2.PersonDTOV2;
 import br.com.nb.exception.ResourceNotFoundException;
 import br.com.nb.mapper.custom.PersonMapper;
 import br.com.nb.model.Person;
@@ -36,28 +35,28 @@ public class PersonService {
         var entity = personRepository.findById(id)
             .orElseThrow(() -> new ResourceNotFoundException("No records found for this ID!"));
         var dto = parseObject(entity, PersonDTO.class);
-        addLinks(id, dto);
+        addLinks(dto);
         return dto;
     }
 
     public List<PersonDTO> findAll() {
     logger.info("Finding all people!");
 
-    var persons = personRepository.findAll();
+    var persons = parseListObjects(personRepository.findAll(), PersonDTO.class);
 
-    logger.info("Quantidade encontrada no banco: " + persons.size());
+    for (PersonDTO person : persons) {
+        addLinks(person);
+    }
 
-    var result = parseListObjects(persons, PersonDTO.class);
-
-    logger.info("Quantidade convertida pelo Dozer: " + result.size());
-
-    return result;
+    return persons;
 }
 
     public PersonDTO create(PersonDTO person) {
         logger.info("Creating one person!");
         var entity = parseObject(person, Person.class);
-        return parseObject(personRepository.save(entity), PersonDTO.class);
+        var dto = parseObject(personRepository.save(entity), PersonDTO.class);
+        addLinks(dto);
+        return dto;
     }
 
     public PersonDTO update(PersonDTO person) {
@@ -71,7 +70,9 @@ public class PersonService {
         entity.setAddress(person.getAddress());
         entity.setGender(person.getGender());
 
-        return parseObject(personRepository.save(entity), PersonDTO.class);
+        var dto = parseObject(personRepository.save(entity), PersonDTO.class);
+        addLinks(dto);
+        return dto;
     }
 
     public void delete(Long id) {
@@ -83,12 +84,12 @@ public class PersonService {
     }
 
 
-    private void addLinks(Long id, PersonDTO dto) {
-        dto.add(linkTo(methodOn(PersonController.class).findById(id)).withSelfRel().withType("GET"));
+    private void addLinks(PersonDTO dto) {
+        dto.add(linkTo(methodOn(PersonController.class).findById(dto.getId())).withSelfRel().withType("GET"));
         dto.add(linkTo(methodOn(PersonController.class).findAll()).withRel("findAll").withType("GET"));
         dto.add(linkTo(methodOn(PersonController.class).create(dto)).withRel("create").withType("POST"));
         dto.add(linkTo(methodOn(PersonController.class).update(dto)).withRel("update").withType("PUT"));
-        dto.add(linkTo(methodOn(PersonController.class).delete(id)).withRel("delete").withType("DELETE"));
+        dto.add(linkTo(methodOn(PersonController.class).delete(dto.getId())).withRel("delete").withType("DELETE"));
     }
 
 }
