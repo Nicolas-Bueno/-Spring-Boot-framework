@@ -28,7 +28,15 @@ public class Person implements Serializable{
     @Column(nullable = false, length = 10)
     private String gender;
 
-    public Person() {
+    public Person() {}
+
+
+    public Person(Long id, String firstName, String lastName, String address, String gender) {
+        this.id = id;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.address = address;
+        this.gender = gender;
     }
 
 

@@ -1,7 +1,0 @@
-br\com\nb\exception\ExceptionResponse.class
-br\com\nb\controllers\PersonController.class
-br\com\nb\model\Person.class
-br\com\nb\exception\hadler\CustomEntityResponseHandler.class
-br\com\nb\PersonService.class
-br\com\nb\exception\UnsupportedMathOperationException.class
-br\com\nb\RestWithSpringBootAndJavaNbApplication.class
